@@ -8,8 +8,6 @@
 [![OpenTofu | Terraform >= 1.11][terraform-badge]][terraform-url]
 [![Scaleway provider ~> 2.89][scaleway-badge]][scaleway-url]
 [![Latest release][release-badge]][release-url]
-[![Pipeline status][pipeline-badge]][pipeline-url]
-[![GitHub mirror][github-badge]][github-url]
 
 A Terraform/OpenTofu module for one Scaleway Managed Database for Redis cluster: standalone, high availability or cluster mode, secure by default (TLS on, private network first, public endpoint only as an explicit opt-in with ACL rules, admin password that never reaches the state or the plan).
 
@@ -36,7 +34,7 @@ resource "scaleway_vpc_private_network" "this" {
 }
 
 module "redis" {
-  source = "git::https://gitlab.com/leminnov/terraform/modules/scaleway-redis.git?ref=v1.0.0"
+  source = "git::https://github.com/tf-scaleway-modules/terraform-scaleway-redis.git?ref=v1.0.0"
 
   name                = "my-redis"
   redis_version       = "8.6.6"
@@ -51,7 +49,7 @@ module "redis" {
 
 ```hcl
 module "redis" {
-  source = "git::https://gitlab.com/leminnov/terraform/modules/scaleway-redis.git?ref=v1.0.0"
+  source = "git::https://github.com/tf-scaleway-modules/terraform-scaleway-redis.git?ref=v1.0.0"
 
   name                = "my-redis"
   redis_version       = "8.6.6"
@@ -198,9 +196,5 @@ This module is provided "as is" without warranty of any kind. Always test in non
 [terraform-url]: https://opentofu.org
 [scaleway-badge]: https://img.shields.io/badge/Scaleway%20provider-~%3E%202.89-4F0599
 [scaleway-url]: https://registry.terraform.io/providers/scaleway/scaleway/latest
-[release-badge]: https://img.shields.io/gitlab/v/release/leminnov/terraform/modules/scaleway-redis?sort=semver&logo=gitlab
-[release-url]: https://gitlab.com/leminnov/terraform/modules/scaleway-redis/-/releases
-[pipeline-badge]: https://gitlab.com/leminnov/terraform/modules/scaleway-redis/badges/main/pipeline.svg
-[pipeline-url]: https://gitlab.com/leminnov/terraform/modules/scaleway-redis/-/pipelines?ref=main
-[github-badge]: https://img.shields.io/badge/GitHub-mirror-181717?logo=github
-[github-url]: https://github.com/tf-scaleway-modules/terraform-scaleway-redis
+[release-badge]: https://img.shields.io/github/v/release/tf-scaleway-modules/terraform-scaleway-redis?sort=semver&logo=github
+[release-url]: https://github.com/tf-scaleway-modules/terraform-scaleway-redis/releases
