@@ -12,7 +12,7 @@ permissions:
   contents: read
 
 env:
-  GIT_CLIFF_VERSION: "2.7.0"
+  GIT_CLIFF_VERSION: "2.11.0"
   OSV_SCANNER_VERSION: "1.9.1"
 
 jobs:

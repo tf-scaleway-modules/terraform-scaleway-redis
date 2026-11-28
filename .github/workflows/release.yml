@@ -122,9 +122,15 @@ jobs:
         with:
           fetch-depth: 0
 
+      # CHANGELOG.md is generated on GitLab (the source repository): render the
+      # same GitLab links here so the comparison is exact.
+      - name: Point git-cliff at the GitLab project
+        run: echo "CI_PROJECT_URL=https://gitlab.com/leminnov/terraform/modules/${GITHUB_REPOSITORY#*/terraform-}" >> "$GITHUB_ENV"
+
       - name: Generate and verify CHANGELOG
         uses: orhun/git-cliff-action@v4
         with:
+          version: v2.11.0  # same as the git-cliff pin in mise.toml
           config: .cliff.toml
           args: --output CHANGELOG.generated.md
 
@@ -166,6 +172,7 @@ jobs:
         id: changelog
         uses: orhun/git-cliff-action@v4
         with:
+          version: v2.11.0  # same as the git-cliff pin in mise.toml
           config: .cliff.toml
           args: --latest --strip header
         env:
