@@ -100,6 +100,9 @@ commit_preprocessors = [
 commit_parsers = [
   # Skip patterns
   { message = "^Merge.*", skip = true },
+  # CHANGELOG.md regeneration commits (they cannot list themselves)
+  { message = "^Update CHANGELOG\\.md", skip = true },
+  { message = "^Regenerate CHANGELOG\\.md", skip = true },
   { message = ".*\\[skip ci\\].*", skip = true },
   { message = ".*\\[ci skip\\].*", skip = true },
   { message = "^chore\\(release\\).*", skip = true },
