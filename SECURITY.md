@@ -1,5 +1,12 @@
 # Security
 
+## Reporting a vulnerability
+
+Do not open a public issue. Report it privately through
+[GitHub private vulnerability reporting](https://github.com/tf-scaleway-modules/terraform-scaleway-redis/security/advisories/new).
+See the [organization security policy](https://github.com/tf-scaleway-modules/.github/blob/main/SECURITY.md)
+for scope and response times.
+
 ## What lands in state
 
 | Item | In state | In plan file | Mitigation |
@@ -28,5 +35,5 @@ with a private network and raises the `tls_disabled` warning.
 
 The `least` mode of `tests/integration/run.sh` uses keys limited to what the fixture touches: IAM permission sets
 `RedisFullAccess` and `PrivateNetworksFullAccess`, both scoped to the sandbox project (names verified with
-`scw iam permission-set list` on 2026-11-28). Until the least-privilege keys exist the mode prints `SKIPPED`. The CI keys (`SCW_*` and `SCW_*_LEAST`) are protected, masked variables scoped to the environment `scaleway-sandbox`, which only `test:integration:scaleway` declares, and to the sandbox project, rotated
+`scw iam permission-set list` on 2026-11-28). Until the least-privilege keys exist the mode prints `SKIPPED`. The CI keys (`SCW_*` and `SCW_*_LEAST`) are secrets of the GitHub environment `scaleway-sandbox` (restricted to `main` and `v*` tags), which only the `integration` workflow declares, and to the sandbox project, rotated
 at least yearly, and never printed or passed on a command line.

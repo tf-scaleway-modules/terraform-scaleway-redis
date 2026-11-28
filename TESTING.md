@@ -9,7 +9,7 @@ tofu fmt -check -recursive
 tflint --init && tflint --recursive
 tofu init -backend=false && tofu validate
 for d in examples/*/ tests/integration/; do (cd "$d" && tofu init -backend=false && tofu validate); done
-mise run scan     # trivy config and trivy fs, as the security:trivy CI job
+mise run scan     # trivy config and trivy fs, as the Trivy CI job
 ```
 
 `pre-commit run -a` runs the formatting and lint hooks and regenerates the terraform-docs block of the README.
@@ -27,18 +27,18 @@ mise run test     # tofu test
 - one run per `check` in `checks.tf` (`expect_failures = [check.<name>]`) and a clean configuration that raises none;
 - the outputs of a private and a public cluster (`command = apply` on the mock provider).
 
-CI runs the suite in `validate:opentofu` (GitLab) and `validate-opentofu` (GitHub).
+CI runs the suite in the `validate-opentofu` job (GitHub Actions).
 
 ## Integration tests
 
-`tests/integration/` applies the module to a real Scaleway account (region `fr-par`, zone `fr-par-1`). It is run by `mise run test-integration` and by the CI job `test:integration:scaleway`, never by the unit suite. `tests/integration/run.sh` has two modes:
+`tests/integration/` applies the module to a real Scaleway account (region `fr-par`, zone `fr-par-1`). It is run by `mise run test-integration` and by the `integration` GitHub workflow, never by the unit suite. `tests/integration/run.sh` has two modes:
 
 | Mode | Keys | What it proves |
 |------|------|----------------|
 | `owner` | `SCW_ACCESS_KEY`, `SCW_SECRET_KEY` | Plan and apply of a standalone `RED1-MICRO` cluster on a private network with IPAM; the server reports `ready`, the version, node type, TLS, size, tags, a private endpoint and no public one; the random admin password is in no plan artifact (plan file, plan JSON, plan output) and no state (raw state, state JSON, state file), and `connection_string` carries no user information; the second plan is empty; destroy; no resource named with the run prefix is left |
 | `least` | `SCW_ACCESS_KEY_LEAST`, `SCW_SECRET_KEY_LEAST`; prints `SKIPPED` when unset | The same flow with the least-privilege keys listed in `SECURITY.md` (IAM permission sets `RedisFullAccess` and `PrivateNetworksFullAccess`, project scope) |
 
-Every name carries the prefix `tfmod-redis-it-<suffix>` (the CI pipeline ID or the epoch, then the mode) and the tag `purpose=module-test`. The run destroys what it created on exit, also on failure or interruption (`EXIT`, `INT`, `TERM`). The leftover check only lists resources by prefix and never deletes; if a destroy fails, `run.sh` prints the listing and the path of the kept state.
+Every name carries the prefix `tfmod-redis-it-<suffix>` (the GitHub run ID or the epoch, then the mode) and the tag `purpose=module-test`. The run destroys what it created on exit, also on failure or interruption (`EXIT`, `INT`, `TERM`). The leftover check only lists resources by prefix and never deletes; if a destroy fails, `run.sh` prints the listing and the path of the kept state.
 
 `examples/complete` is the broad scenario (public endpoint with ACL rules, settings, tags) and is applied before a release: `tofu apply`, `tofu plan -detailed-exitcode` must exit 0, `tofu destroy`. The README compatibility table records the versions and date.
 
@@ -52,7 +52,7 @@ A standalone `RED1-MICRO` is billed hourly (a few cents per hour) and takes seve
 
 ### Running in CI
 
-The job needs `SCW_ACCESS_KEY`, `SCW_SECRET_KEY` and `SCW_DEFAULT_PROJECT_ID` (and optionally `SCW_ACCESS_KEY_LEAST` and `SCW_SECRET_KEY_LEAST`) as CI variables created by a maintainer, each **protected, masked and scoped to the environment `scaleway-sandbox`**: the job declares `environment: scaleway-sandbox`, so no other job (pre-commit, `verify:changelog`, `create:release`) receives the keys. Without them the job does not run. It runs on release tags and schedules, one run at a time (`resource_group: scaleway-sandbox`), with `tofu` and `scw` downloaded and checksum-verified.
+The workflow `.github/workflows/integration.yml` needs `SCW_ACCESS_KEY`, `SCW_SECRET_KEY` and `SCW_DEFAULT_PROJECT_ID` (and optionally `SCW_ACCESS_KEY_LEAST` and `SCW_SECRET_KEY_LEAST`) as **secrets of the GitHub environment `scaleway-sandbox`**, created by a maintainer. The environment is restricted to the `main` branch and `v*` tags (deployment branches and tags), so a pull request or any other ref never receives the keys, and only the integration job declares it: no other job (pre-commit, changelog check, release) can read them. The workflow never runs on pull requests. Without the secrets it prints `SKIPPED` and succeeds. It runs on release tags, on pushes to `main` that change `*.tf` or `tests/**`, weekly (Monday 03:17 UTC) and on manual dispatch, one run at a time (`concurrency: scaleway-sandbox`), with `tofu` and `scw` downloaded and checksum-verified.
 
 ### Running locally
 

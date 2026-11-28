@@ -7,7 +7,7 @@
 #
 # Environment:
 #   SCW_ACCESS_KEY, SCW_SECRET_KEY, SCW_DEFAULT_PROJECT_ID   credentials and project (read by tofu and scw)
-#   RUN_SUFFIX   optional, default CI_PIPELINE_ID or the epoch
+#   RUN_SUFFIX   optional, default the epoch (the CI workflow passes the run ID)
 #
 # Flow: plan, apply, server-side assertions with scw, secret checks (the random
 # admin password must be in no plan artifact and no state), empty second plan,
