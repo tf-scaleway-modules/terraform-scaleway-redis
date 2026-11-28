@@ -1,8 +1,13 @@
+<p align="center">
+  <img src="https://raw.githubusercontent.com/tf-scaleway-modules/.github/main/profile/assets/modules/tf-scaleway-redis-logo.png" alt="TF Scaleway Redis" width="600">
+</p>
+
 # Scaleway Managed Database for Redis Terraform Module
 
-[![Apache 2.0][apache-shield]][apache]
-[![Terraform][terraform-badge]][terraform-url]
-[![Scaleway Provider][scaleway-badge]][scaleway-url]
+[![License: Apache 2.0][apache-shield]][apache]
+[![OpenTofu | Terraform >= 1.11][terraform-badge]][terraform-url]
+[![Scaleway provider ~> 2.89][scaleway-badge]][scaleway-url]
+[![Latest release][release-badge]][release-url]
 
 A Terraform/OpenTofu module for one Scaleway Managed Database for Redis cluster: standalone, high availability or cluster mode, secure by default (TLS on, private network first, public endpoint only as an explicit opt-in with ACL rules, admin password that never reaches the state or the plan).
 
@@ -29,7 +34,7 @@ resource "scaleway_vpc_private_network" "this" {
 }
 
 module "redis" {
-  source = "git::https://gitlab.com/leminnov/terraform/modules/scaleway-redis.git?ref=v1.0.0"
+  source = "git::https://github.com/tf-scaleway-modules/terraform-scaleway-redis.git?ref=v1.0.0"
 
   name                = "my-redis"
   redis_version       = "8.6.6"
@@ -44,7 +49,7 @@ module "redis" {
 
 ```hcl
 module "redis" {
-  source = "git::https://gitlab.com/leminnov/terraform/modules/scaleway-redis.git?ref=v1.0.0"
+  source = "git::https://github.com/tf-scaleway-modules/terraform-scaleway-redis.git?ref=v1.0.0"
 
   name                = "my-redis"
   redis_version       = "8.6.6"
@@ -173,11 +178,23 @@ No modules.
 | <a name="output_public_endpoint"></a> [public\_endpoint](#output\_public\_endpoint) | Public endpoint of the cluster (`ips` and `port`), null when it has none. |
 <!-- END_TF_DOCS -->
 
+## License
+
+Licensed under the Apache License, Version 2.0. See [LICENSE](LICENSE) for details.
+
+Copyright 2026 - This module is independently maintained and not affiliated with Scaleway.
+
+## Disclaimer
+
+This module is provided "as is" without warranty of any kind. Always test in non-production environments first.
+
 ---
 
+[apache-shield]: https://img.shields.io/badge/License-Apache%202.0-blue
 [apache]: https://opensource.org/licenses/Apache-2.0
-[apache-shield]: https://img.shields.io/badge/License-Apache%202.0-blue.svg
-[terraform-badge]: https://img.shields.io/badge/Terraform-%3E%3D1.11-623CE4
-[terraform-url]: https://www.terraform.io
-[scaleway-badge]: https://img.shields.io/badge/Scaleway%20Provider-%3E%3D2.89-4f0599
-[scaleway-url]: https://registry.terraform.io/providers/scaleway/scaleway/
+[terraform-badge]: https://img.shields.io/badge/OpenTofu%20%7C%20Terraform-%E2%89%A5%201.11-7B42BC
+[terraform-url]: https://opentofu.org
+[scaleway-badge]: https://img.shields.io/badge/Scaleway%20provider-~%3E%202.89-4F0599
+[scaleway-url]: https://registry.terraform.io/providers/scaleway/scaleway/latest
+[release-badge]: https://img.shields.io/github/v/release/tf-scaleway-modules/terraform-scaleway-redis?sort=semver&logo=github
+[release-url]: https://github.com/tf-scaleway-modules/terraform-scaleway-redis/releases
