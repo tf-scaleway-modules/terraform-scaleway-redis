@@ -173,6 +173,16 @@ No modules.
 | <a name="output_public_endpoint"></a> [public\_endpoint](#output\_public\_endpoint) | Public endpoint of the cluster (`ips` and `port`), null when it has none. |
 <!-- END_TF_DOCS -->
 
+## License
+
+Licensed under the Apache License, Version 2.0. See [LICENSE](LICENSE) for details.
+
+Copyright 2026 - This module is independently maintained and not affiliated with Scaleway.
+
+## Disclaimer
+
+This module is provided "as is" without warranty of any kind. Always test in non-production environments first.
+
 ---
 
 [apache]: https://opensource.org/licenses/Apache-2.0
