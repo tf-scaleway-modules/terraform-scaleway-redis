@@ -34,8 +34,8 @@ resource "scaleway_vpc_private_network" "this" {
 }
 
 module "redis" {
-  source = "git::https://github.com/tf-scaleway-modules/terraform-scaleway-redis.git?ref=v1.0.0"
-
+  source  = "tf-scaleway-modules/redis/scaleway"
+  version = "~> 1.0"
   name                = "my-redis"
   redis_version       = "8.6.6"
   node_type           = "RED1-MICRO"
@@ -49,8 +49,8 @@ module "redis" {
 
 ```hcl
 module "redis" {
-  source = "git::https://github.com/tf-scaleway-modules/terraform-scaleway-redis.git?ref=v1.0.0"
-
+  source  = "tf-scaleway-modules/redis/scaleway"
+  version = "~> 1.0"
   name                = "my-redis"
   redis_version       = "8.6.6"
   node_type           = "RED1-MICRO"
