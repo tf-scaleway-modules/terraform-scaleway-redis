@@ -4,7 +4,7 @@
 OpenTofu (>= 1.11.0) and Terraform (>= 1.11.0) module: one Scaleway Managed Database for Redis cluster
 (standalone, high availability or cluster mode) with TLS on, an admin user with a write-only password,
 a private network attachment or an ACL-restricted public endpoint. Published
-on GitLab at `gitlab.com/leminnov/terraform/modules/scaleway-redis`;
+on GitHub at `github.com/tf-scaleway-modules/terraform-scaleway-redis`;
 consumers pin a git tag. Planning uses OpenSpec (`openspec/`; `openspec/specs/` is
 the current contract). Engineering
 standards live in the `quality`, `repository` and `terraform` OpenSpec stores, the single

@@ -138,18 +138,18 @@ No password SHALL land in state or in the plan file. `SECURITY.md` SHALL list wh
 - **THEN** it passes using the mock provider
 
 ### Requirement: CI validation
-CI SHALL run `tofu test` on every pipeline in `validate:opentofu` (GitLab) and `validate-opentofu` (GitHub), both required by the release, and SHALL also run `validate:examples` (`tofu init -backend=false` and `tofu validate` in every `examples/*` directory) and `security:trivy` (`trivy config` and `trivy fs`, `.trivyignore.yaml` for justified exceptions, version equal to the `mise.toml` pin); the GitLab release job lists them in `needs:` and the GitHub workflows mirror them.
+CI SHALL run `tofu test` on every pull request and push to `main` in the `validate-opentofu` job of the GitHub workflows, required by the release, and SHALL also run `validate-examples` (`tofu init -backend=false` and `tofu validate` in every `examples/*` directory) and `security-trivy` (`trivy config` and `trivy fs`, `.trivyignore.yaml` for justified exceptions, version equal to the `mise.toml` pin); the release workflow lists them in `needs:`.
 
 #### Scenario: Release with a failing scan
-- **WHEN** `security:trivy` fails in the tag pipeline
+- **WHEN** `security-trivy` fails in the tag workflow
 - **THEN** the release job does not run
 
 #### Scenario: Release with a failing unit test
-- **WHEN** `tofu test` fails in the tag pipeline
+- **WHEN** `tofu test` fails in the tag workflow
 - **THEN** the release job does not run
 
 ### Requirement: Integration fixture
-`tests/integration/` SHALL hold a runnable root configuration using the module (`source = "../.."`, provider block in `providers.tf`) and `run.sh`, which applies it, asserts the server state with the `scw` CLI, requires `plan -detailed-exitcode` to exit 0, always destroys (also on failure) and then lists the resources named with the run prefix `tfmod-redis-it-<suffix>` (the suffix is the CI pipeline ID or the epoch), without deleting any. A failed destroy fails the run and prints that listing.
+`tests/integration/` SHALL hold a runnable root configuration using the module (`source = "../.."`, provider block in `providers.tf`) and `run.sh`, which applies it, asserts the server state with the `scw` CLI, requires `plan -detailed-exitcode` to exit 0, always destroys (also on failure) and then lists the resources named with the run prefix `tfmod-redis-it-<suffix>` (the suffix is the GitHub run ID or the epoch), without deleting any. A failed destroy fails the run and prints that listing.
 
 #### Scenario: Second plan not empty
 - **WHEN** the second plan shows a change
@@ -164,15 +164,15 @@ CI SHALL run `tofu test` on every pipeline in `validate:opentofu` (GitLab) and `
 - **THEN** the password appears in none of the plan JSON, the plan file and the raw state, and in no log or argument list
 
 ### Requirement: Integration entry points
-`run.sh` SHALL have modes `owner` (`SCW_ACCESS_KEY`, `SCW_SECRET_KEY`) and `least` (`SCW_ACCESS_KEY_LEAST`, `SCW_SECRET_KEY_LEAST`). `mise run test-integration` SHALL run it, and the CI job `test:integration:scaleway` SHALL run it on release tags and schedules only when the Scaleway CI variables are set, one run at a time (`resource_group: scaleway-sandbox`). `TESTING.md` documents the unit and integration suites; `SECURITY.md` lists the permission sets of the least-privilege run.
+`run.sh` SHALL have modes `owner` (`SCW_ACCESS_KEY`, `SCW_SECRET_KEY`) and `least` (`SCW_ACCESS_KEY_LEAST`, `SCW_SECRET_KEY_LEAST`). `mise run test-integration` SHALL run it, and the `integration` workflow SHALL run it (never on pull requests) when the `scaleway-sandbox` secrets are set, one run at a time. `TESTING.md` documents the unit and integration suites; `SECURITY.md` lists the permission sets of the least-privilege run.
 
 #### Scenario: Least-privilege keys unset
 - **WHEN** `SCW_ACCESS_KEY_LEAST` or `SCW_SECRET_KEY_LEAST` is unset
 - **THEN** the `least` mode prints `SKIPPED` and does not fail
 
-#### Scenario: CI variables absent
+#### Scenario: CI secrets absent
 - **WHEN** `SCW_ACCESS_KEY`, `SCW_SECRET_KEY` or `SCW_DEFAULT_PROJECT_ID` is not set
-- **THEN** `test:integration:scaleway` does not run
+- **THEN** the `integration` workflow prints `SKIPPED` and runs no test
 
 ### Requirement: Examples
 `examples/minimal` and `examples/complete` SHALL each hold `versions.tf`, `providers.tf` (the only place of the provider block), `main.tf` and `outputs.tf`. `examples/complete` SHALL be applied against a real account before a release. The integration fixture, being a runnable root, is validated like an example.
