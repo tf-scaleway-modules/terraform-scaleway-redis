@@ -124,14 +124,14 @@ See [TESTING.md](TESTING.md): `mise run test` (unit), `mise run test-integration
 ## Requirements
 
 | Name | Version |
-|------|---------|
+| ---- | ------- |
 | <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) | >= 1.11.0 |
 | <a name="requirement_scaleway"></a> [scaleway](#requirement\_scaleway) | ~> 2.89 |
 
 ## Providers
 
 | Name | Version |
-|------|---------|
+| ---- | ------- |
 | <a name="provider_scaleway"></a> [scaleway](#provider\_scaleway) | ~> 2.89 |
 
 ## Modules
@@ -141,13 +141,13 @@ No modules.
 ## Resources
 
 | Name | Type |
-|------|------|
+| ---- | ---- |
 | [scaleway_redis_cluster.this](https://registry.terraform.io/providers/scaleway/scaleway/latest/docs/resources/redis_cluster) | resource |
 
 ## Inputs
 
 | Name | Description | Type | Default | Required |
-|------|-------------|------|---------|:--------:|
+| ---- | ----------- | ---- | ------- | :------: |
 | <a name="input_acl_rules"></a> [acl\_rules](#input\_acl\_rules) | ACL rules of the public endpoint, keyed by a stable reference: `ip` is an IPv4 address or range in CIDR notation and `description` a label. Required with `public_endpoint = true`, must be empty otherwise. | <pre>map(object({<br/>    ip          = string<br/>    description = string<br/>  }))</pre> | `{}` | no |
 | <a name="input_admin_user"></a> [admin\_user](#input\_admin\_user) | Admin user created with the cluster: `name` and an optional `password_version` (default 1) that is bumped to apply a new `admin_user_password`. | <pre>object({<br/>    name             = string<br/>    password_version = optional(number, 1)<br/>  })</pre> | n/a | yes |
 | <a name="input_admin_user_password"></a> [admin\_user\_password](#input\_admin\_user\_password) | Password of the admin user, sent through the write-only `password_wo` argument so it never lands in the state or the plan (OpenTofu/Terraform 1.11 or later). Provide it from an ephemeral source or `TF_VAR_admin_user_password`; bump `admin_user.password_version` to apply a new value. 8 to 128 characters with an uppercase letter, a lowercase letter, a digit and a special character. | `string` | n/a | yes |
@@ -167,7 +167,7 @@ No modules.
 ## Outputs
 
 | Name | Description |
-|------|-------------|
+| ---- | ----------- |
 | <a name="output_cluster_certificate"></a> [cluster\_certificate](#output\_cluster\_certificate) | The PEM-encoded public TLS certificate of the cluster, empty when TLS is disabled. Not a secret. |
 | <a name="output_cluster_id"></a> [cluster\_id](#output\_cluster\_id) | The ID of the Redis cluster, in the form `<zone>/<uuid>`. |
 | <a name="output_cluster_zone"></a> [cluster\_zone](#output\_cluster\_zone) | The zone where the Redis cluster is deployed. |
