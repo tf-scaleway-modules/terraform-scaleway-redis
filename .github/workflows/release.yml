@@ -14,6 +14,6 @@ jobs:
     name: Release
     permissions:
       contents: write
-    uses: tf-scaleway-modules/.github/.github/workflows/module-release.yml@e0884c625fb89806633699b78d1fcd622b57d528 # v1.0.0
+    uses: tf-scaleway-modules/.github/.github/workflows/module-release.yml@8f6a16c50da530432f87ec20c16cfa390725ebe7 # v1.0.0
     with:
       dry-run: ${{ github.event_name != 'push' }}
